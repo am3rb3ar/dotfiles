@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+
+start_measure "aliases"
+set +e
+
+# pretty colors
+# comes from https://github.com/Gogh-Co/Gogh
+# written as a function in zsh/function/gogh
+alias term-color='gogh'
+
+alias show-aliases='bat ~/.config/zsh/.aliases'
+
+# editing
+edit_choice="${EDITOR:-vim}"
+alias zshenv='${edit_choice} ${ZDOTDIR}/.zshenv'
+alias zprofile='${edit_choice} ${ZDOTDIR}/.zprofile'
+alias zshrc='${edit_choice} ${ZDOTDIR}/.zshrc'
+alias zlogin='${edit_choice} ${ZDOTDIR}/.zlogin'
+alias zstyles='${edit_choice} ${ZDOTDIR}/.zstyles'
+alias tmux.conf='${edit_choice} ~/.config/tmux/tmux.conf'
+alias aliases='${edit_choice} ${ZDOTDIR}/.aliases'
+alias .env='${edit_choice} ${ZDOTDIR}/.env'
+alias zshconfig='${edit_choice} -p ${ZDOTDIR}/.zshrc ${ZDOTDIR}/.zshenv ${ZDOTDIR}/.aliases'
+
+# allows indexing of the history of directories
+# from https://thevaluable.dev/zsh-install-configure-mouseless/
+alias d='dirs -v'
+#for index ({1..9}) alias "$index"="cd +${index}"; unset index
+
+# standard aliases
+alias rm='rm -iv'
+alias cp='cp -iv'
+alias mv='mv -iv'
+
+alias ezax='eza --icons --color=auto'
+alias l='ezax --long'
+alias ll='ezax --long --header --group'
+alias la='ezax --long --header --group --all'
+alias tree='ezax --tree'
+alias et='ezax --tree'
+alias eta='ezax --tree --all'
+
+# alias grep='grep --color=auto'
+alias grep='rg'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+alias history='history 0'
+alias h='history'
+alias hf='h | fzf'
+alias hg='h | grep'
+
+alias find='fd'
+
+alias listPath='echo $PATH | sed "s/:/\n/g"'
+
+# bat
+alias cat='bat -pp'
+alias less='bat --paging=always'
+
+# zoxide
+alias cd='z'
+
+# zellij
+alias zj='zellij'
+
+# nvim
+alias nv='nvim'
+alias lv='NVIM_APPNAME=lazyvim nvim'
+# alias bv='NVIM_APPNAME=BlumVim nvim'
+alias nf='nvimfzf'
+
+# pnpm
+alias pn='pnpm'
+alias px='pnpm dlx'
+
+# https://michaeluloth.com/neovim-switch-configs/
+# alias nv-default='NVIM_APPNAME=nvim'
+# alias nvim-lazy='NVIM_APPNAME=LazyVim nvim'
+
+# zed
+alias zed='/Applications/Zed.app/Contents/MacOS/cli'
+
+# kubectl
+alias kct='kubectl'
+alias kct-context='kct config use-context'
+alias kct-all-pods='kct get pods -A'
+alias kct-all-services='kct get services -A'
+# aliases/functions to add
+# kubectl port-forward <name of pod> <port:port>
+
+# terraform
+alias terra='terraform'
+alias terrascan='docker run --rm -it -v "$(pwd):/iac" -w /iac tenable/terrascan'
+
+# docker
+alias dockerC='docker compose'
+alias dockerRegistryStart='docker run -d -p 5000:5000 --restart=always --name registry registry:2'
+alias dockerRegistryStop='docker stop registry && docker rm -v registry'
+
+# AGSW
+alias points='POINTS_ACCESS_TOKEN="$(tokens points)" points'
+alias tom-keygen='ssh-keygen -t ed25519 -b 4096 -o -a 100'
+
+# markdownlint-cli - installed through npm via fast node manager
+alias mdlint='markdownlint --config $XDG_CONFIG_HOME/markdownlint-cli/config.toml'
+
+# easy nav
+alias obsidian-vault="cd 'REDACTED/vault/path'"
+
+##################################### AWS ######################################
+
+# AWS Profiles
+alias aws-clear='unset AWS_PROFILE'
+alias aws-redacted-profile-1='aws-login redacted-profile-1 && export AWS_PROFILE=redacted-profile-1'
+alias aws-redacted-profile-2='aws-login redacted-profile-2 && export AWS_PROFILE=redacted-profile-2'
+alias aws-redacted-profile-3='aws-login redacted-profile-3 && export AWS_PROFILE=redacted-profile-3'
+alias aws-agswmd-read-only='aws-login redacted-profile-4 && export AWS_PROFILE=redacted-profile-4'
+alias aws-developer-admin='aws-login redacted-profile-5 && export AWS_PROFILE=redacted-profile-5'
+alias aws-redacted-profile-6='export AWS_PROFILE=redacted-profile-6'
+
+# SOPS keys
+alias sops-kms-gitlab='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-1'\'''
+alias sops-kms-admin-state='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-2'\'''
+alias sops-kms-cicd-admin='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-3'\'''
+alias sops-kms-redacted-profile-6='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-4'\'''
+alias sops-kms-agsw-md='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-5'\'''
+alias sops-kms-terraform-iam-control='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-6'\'''
+alias sops-kms-acdc-dev='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-7'\'''
+
+
+# ec2
+# alias ec2-connect='aws ec2-instance-connect ssh --os-user ubuntu --connection-type direct --instance-id'
+
+end_measure "aliases"
