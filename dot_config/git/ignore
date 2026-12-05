@@ -171,3 +171,5 @@ tramp
 
 # nvim falls back to ./nvim.log when its state dir is unwritable (e.g. sandboxed)
 **/nvim.log
+
+**/*.bk
