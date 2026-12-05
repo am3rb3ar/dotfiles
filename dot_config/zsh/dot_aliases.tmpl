@@ -97,16 +97,21 @@ alias dockerC='docker compose'
 alias dockerRegistryStart='docker run -d -p 5000:5000 --restart=always --name registry registry:2'
 alias dockerRegistryStop='docker stop registry && docker rm -v registry'
 
+{{ if (default false .work) -}}
 # AGSW
 alias points='POINTS_ACCESS_TOKEN="$(tokens points)" points'
 alias tom-keygen='ssh-keygen -t ed25519 -b 4096 -o -a 100'
+{{- end }}
 
 # markdownlint-cli - installed through npm via fast node manager
 alias mdlint='markdownlint --config $XDG_CONFIG_HOME/markdownlint-cli/config.toml'
 
+{{ if (default false .work) -}}
 # easy nav
 alias obsidian-vault="cd 'REDACTED/vault/path'"
+{{- end }}
 
+{{ if (default false .work) -}}
 ##################################### AWS ######################################
 
 # AWS Profiles
@@ -126,6 +131,7 @@ alias sops-kms-redacted-profile-6='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1
 alias sops-kms-agsw-md='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-5'\'''
 alias sops-kms-terraform-iam-control='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-6'\'''
 alias sops-kms-acdc-dev='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-7'\'''
+{{- end }}
 
 
 # ec2
