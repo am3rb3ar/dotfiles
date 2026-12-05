@@ -1,0 +1,6 @@
+.zsh_history
+.zhistory
+.zsh_sessions
+.zcompcache
+.zcompdump*
+plugins/*
