@@ -1,3 +1,4 @@
+{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
 # .zshenv
 #
 # Order of Operations:
@@ -93,7 +94,7 @@ export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 
 {{ if (default false .work) -}}
 # CloudSmith
-export CLOUDSMITH_USERNAME="redacted-user"
+export CLOUDSMITH_USERNAME="{{ $w.cloudsmith.username }}"
 {{- end }}
 
 # add XDG_DATA_HOME/bin to path
