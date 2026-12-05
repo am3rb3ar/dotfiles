@@ -5,7 +5,7 @@ Managed with [chezmoi](https://www.chezmoi.io/). Two profiles:
 | | **personal** | **work** (`work = true`) |
 |---|---|---|
 | Shared config (shell, nvim, git, terminal, ...) | yes | yes |
-| ADI-only config (netskope certs, cargo/poetry registries, work aliases, gh work account, Claude redacted-sandbox-dir rules, work git identity + signing) | no | yes |
+| ADI-only config (netskope certs, cargo/poetry registries, work aliases, gh work account, Claude take-home-exercise rules, work git identity + signing) | no | yes |
 | Needs 1Password, `age`, an age key | **no** | yes |
 
 `configure_zsh = true` additionally manages `~/.config/zsh`. Both flags are asked once by
