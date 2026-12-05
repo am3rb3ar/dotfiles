@@ -106,12 +106,12 @@ end
 function M.trouble_keymaps()
   return {
     {
-      '<leader>xx',
+      '<leader>xX',
       '<cmd>Trouble diagnostics toggle<cr>',
       desc = 'Diagnostics (Trouble)',
     },
     {
-      '<leader>xX',
+      '<leader>xx',
       '<cmd>Trouble diagnostics toggle filter.buf=0<cr>',
       desc = 'Buffer Diagnostics (Trouble)',
     },
