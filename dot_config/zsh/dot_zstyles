@@ -25,7 +25,7 @@ bindkey -M menuselect '^xn' accept-and-infer-next-history  # Next
 bindkey -M menuselect '^xu' undo                           # Undo
 
 #for docker completions
-fpath=(/Users/daniel.blum/.docker/completions $fpath)
+fpath=($HOME/.docker/completions $fpath)
 
 autoload -U compinit;
 # reload once a day - https://gist.github.com/ctechols/ca1035271ad134841284#gistcomment-2308206

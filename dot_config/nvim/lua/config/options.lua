@@ -59,6 +59,6 @@ vim.opt.iskeyword:append('-')
 vim.opt.formatoptions:remove({ "c", "r", "o" })
 
 -- try to help with python load times: https://www.reddit.com/r/neovim/comments/18r398k/how_come_my_quite_minimal_neovim_takes_more_time/
-vim.g.python3_host_prog = '/Users/daniel.blum/.pyenv/shims/python'
+vim.g.python3_host_prog = vim.fn.expand('~/.pyenv/shims/python')
 vim.g.loaded_python_provider = 0
 
