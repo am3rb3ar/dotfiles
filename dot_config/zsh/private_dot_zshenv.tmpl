@@ -30,6 +30,7 @@ export HISTFILE="$XDG_CACHE_HOME/zhistory"
 export HISTSIZE=10000
 export SAVEHIST=10000
 
+{{ if eq .chezmoi.os "darwin" -}}
 # Homebrew
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
@@ -44,6 +45,7 @@ zlib_cpp_flag="-I/opt/homebrew/opt/zlib/include"
 export CPPFLAGS="$openssl_cpp_flag $libpq_cpp_flag $zlib_cpp_flag"
 
 export CONFIGURE_OPTS="--with-openssl=$(brew --prefix openssl)"
+{{- end }}
 
 # cargo/rustup
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
@@ -60,12 +62,10 @@ export PYENV_ROOT="$HOME/.pyenv"
 # uv
 export UV_PYTHON_PREFERENCE="system"
 
+{{ if eq .chezmoi.os "darwin" -}}
 # Ruby
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
-
-# Terraform
-export TF_VERSION=1.14
-export TF_PRODUCT="terraform"
+{{- end }}
 
 # Node/Volta
 export VOLTA_HOME="$XDG_DATA_HOME/volta"
@@ -78,8 +78,10 @@ export KUBECONFIG="${XDG_CONFIG_HOME}/kube/config"
 export AWS_CONFIG_FILE="$XDG_CONFIG_HOME/aws/config"
 export AWS_SHARED_CREDENTIALS_FILE="$XDG_CONFIG_HOME/aws/credentials"
 
+{{ if eq .chezmoi.os "darwin" -}}
 # VS Code
 export PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
+{{- end }}
 
 # bat
 export BAT_CONFIG_DIR="${XDG_CONFIG_HOME}/bat"
@@ -89,8 +91,10 @@ export BAT_PAGER="less -RFX"
 # fzf
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 
+{{ if (default false .work) -}}
 # CloudSmith
 export CLOUDSMITH_USERNAME="redacted-user"
+{{- end }}
 
 # add XDG_DATA_HOME/bin to path
 export PATH="$PATH:$HOME/.local/bin"
