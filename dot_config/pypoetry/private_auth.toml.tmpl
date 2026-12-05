@@ -1,0 +1,7 @@
+{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
+{{ range $i, $r := $w.poetry.registries -}}
+{{ if $i }}
+{{ end -}}
+[http-basic.{{ $r }}]
+username = "{{ $w.poetry.username }}"
+{{ end -}}

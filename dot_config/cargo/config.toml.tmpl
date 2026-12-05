@@ -1,10 +1,12 @@
+{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
 [registry]
 global-credential-providers = ["cargo:token", "cargo:libsecret", "cargo:macos-keychain", "cargo:wincred"]
 
 {{ if (default false .work) -}}
 [registries]
-redacted-registry-1 = { index = "sparse+https://cargo.cloudsmith.io/redacted-org/redacted-repo-name/" }
-redacted-registry-2 = { index = "sparse+https://cargo.cloudsmith.io/redacted-org/ingress/" }
+{{- range $name, $repo := $w.cloudsmith.registries }}
+{{ $name }} = { index = "sparse+https://cargo.cloudsmith.io/{{ $w.cloudsmith.org }}/{{ $repo }}/" }
+{{- end }}
 {{- end }}
 
 # you don't need this for cloudsmith but it's been very nice to have for many cargo operations
