@@ -1,7 +1,5 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  {{ if (default false .work) -}}
-  {{- end }}
   "default_agent": "chat",
   "permission": {
     "*": "ask",
@@ -13,8 +11,5 @@
     "todoread": "allow",
     "todowrite": "allow"
   },
-  "provider": {
-    {{ if (default false .work) -}}
-    {{- end }}
-  }
+  "provider": {}
 }
