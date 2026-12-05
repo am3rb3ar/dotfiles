@@ -1,0 +1,9 @@
+# Third-party assets fetched at apply time instead of being vendored into this repo.
+
+# kitty themes (theme.conf / special-theme.conf symlinks point into this dir)
+[".config/kitty/kitty-themes"]
+    type = "archive"
+    url = "https://github.com/dexpota/kitty-themes/archive/69cdbd19be35470daccc826f34d68d36b6fdf006.tar.gz"
+    checksum.sha256 = "2ff2c7636af0d0843dd46af882d15bd62a8c850fc18bdc3cb22017e1ebdcf8db"
+    stripComponents = 1
+    include = ["*/themes/**", "*/LICENSE.md"]
