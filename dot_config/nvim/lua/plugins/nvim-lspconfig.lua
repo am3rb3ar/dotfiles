@@ -44,6 +44,7 @@ return {
     opts = {
       ensure_installed = {
         'bash-language-server',
+        'codelldb', -- debug adapter, auto-detected by rustaceanvim
         'copilot-language-server',
         'jsonls',
         'lua-language-server',

@@ -222,46 +222,53 @@ function M.gx_keymaps()
 end
 
 
--- function M.dap_keymaps()
---   return {
---     { "<leader>dB", function() require("dap").set_breakpoint(vim.fn.input('Breakpoint condition: ')) end, desc = "Breakpoint Condition" },
---     { "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle Breakpoint" },
---     { "<leader>dc", function() require("dap").continue() end, desc = "Run/Continue" },
---     -- { "<leader>da", function() require("dap").continue({ before = get_args }) end, desc = "Run with Args" },
---     { "<leader>dC", function() require("dap").run_to_cursor() end, desc = "Run to Cursor" },
---     { "<leader>dg", function() require("dap").goto_() end, desc = "Go to Line (No Execute)" },
---     { "<leader>di", function() require("dap").step_into() end, desc = "Step Into" },
---     { "<leader>dj", function() require("dap").down() end, desc = "Down" },
---     { "<leader>dk", function() require("dap").up() end, desc = "Up" },
---     { "<leader>dl", function() require("dap").run_last() end, desc = "Run Last" },
---     { "<leader>do", function() require("dap").step_out() end, desc = "Step Out" },
---     { "<leader>dO", function() require("dap").step_over() end, desc = "Step Over" },
---     { "<leader>dP", function() require("dap").pause() end, desc = "Pause" },
---     { "<leader>dr", function() require("dap").repl.toggle() end, desc = "Toggle REPL" },
---     { "<leader>ds", function() require("dap").session() end, desc = "Session" },
---     { "<leader>dt", function() require("dap").terminate() end, desc = "Terminate" },
---     { "<leader>dw", function() require("dap.ui.widgets").hover() end, desc = "Widgets" },
---   }
--- end
+function M.dap_keymaps()
+  return {
+    { "<leader>dB", function() require("dap").set_breakpoint(vim.fn.input('Breakpoint condition: ')) end, desc = "Breakpoint Condition" },
+    { "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle Breakpoint" },
+    { "<leader>dc", function()
+      local dap = require("dap")
+      -- rustaceanvim fills dap.configurations.rust asynchronously (after cargo builds);
+      -- if nothing is there yet, fall back to its own debuggables picker.
+      if vim.bo.filetype == "rust" and not dap.session() and #(dap.configurations.rust or {}) == 0 then
+        vim.cmd.RustLsp("debuggables")
+      else
+        dap.continue()
+      end
+    end, desc = "Run/Continue" },
+    -- { "<leader>da", function() require("dap").continue({ before = get_args }) end, desc = "Run with Args" },
+    { "<leader>dC", function() require("dap").run_to_cursor() end, desc = "Run to Cursor" },
+    { "<leader>dg", function() require("dap").goto_() end, desc = "Go to Line (No Execute)" },
+    { "<leader>di", function() require("dap").step_into() end, desc = "Step Into" },
+    { "<leader>dj", function() require("dap").down() end, desc = "Down" },
+    { "<leader>dk", function() require("dap").up() end, desc = "Up" },
+    { "<leader>dl", function() require("dap").run_last() end, desc = "Run Last" },
+    { "<leader>do", function() require("dap").step_out() end, desc = "Step Out" },
+    { "<leader>dO", function() require("dap").step_over() end, desc = "Step Over" },
+    { "<leader>dP", function() require("dap").pause() end, desc = "Pause" },
+    { "<leader>dr", function() require("dap").repl.toggle() end, desc = "Toggle REPL" },
+    { "<leader>ds", function() require("dap").session() end, desc = "Session" },
+    { "<leader>dt", function() require("dap").terminate() end, desc = "Terminate" },
+    { "<leader>dw", function() require("dap.ui.widgets").hover() end, desc = "Widgets" },
+  }
+end
 
--- -- stylua: ignore
--- function M.python_dap_keymappings()
--- 	return {
--- 		{ "<leader>dl", function() require("dap-python").test_method() end, desc = "python dap test method",},
--- 		{ "<leader>df", function() require("dap-python").test_class() end, desc = "python dap test class", },
--- 		{ "<leader>ds <esc>", function() require("dap-python").test_selection() end, desc = "python dap test selection", },
--- 	}
--- end
---
--- -- stylua: ignore
--- function M.dap_ui_keymappings()
--- 	return {
--- 		{ "<leader>du", function() require("dapui").toggle({}) end, desc = "Dap UI", },
--- 		{ "<leader>de", function() require("dapui").eval() end, desc = "Eval", mode = { "n", "x" },
--- 		},
--- 	}
--- end
+-- stylua: ignore
+function M.python_dap_keymappings()
+	return {
+		{ "<leader>dl", function() require("dap-python").test_method() end, desc = "python dap test method",},
+		{ "<leader>df", function() require("dap-python").test_class() end, desc = "python dap test class", },
+		{ "<leader>ds <esc>", function() require("dap-python").test_selection() end, desc = "python dap test selection", },
+	}
+end
 
-
+-- stylua: ignore
+function M.dap_ui_keymappings()
+	return {
+		{ "<leader>du", function() require("dapui").toggle({}) end, desc = "Dap UI", },
+		{ "<leader>de", function() require("dapui").eval() end, desc = "Eval", mode = { "n", "x" },
+		},
+	}
+end
 
 return M
