@@ -12,3 +12,13 @@ hash = "c69a63981e254a3a06a11c2bf0e6af1d"
 use = "gosxrgxx/flexoki-light"
 rev = "1b1e677"
 hash = "a80630a255909a511aba8a98d115bc15"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:catppuccin-mocha"
+rev = "38c08d8"
+hash = "57d33c9c6107017bf8afc8df186356c5"
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:catppuccin-latte"
+rev = "38c08d8"
+hash = "f4044a93fcd86ac34f170f9f69d40a2"
