@@ -3,11 +3,13 @@ README.md
 {{ if not (default false .work) -}}
 .config/fish/conf.d/netskope.fish
 .config/zsh/netskope.zsh
-.config/aerospace
 .config/gh/hosts.yml
 .config/pypoetry/auth.toml
 {{- end }}
-{{ if not (default true .work) -}}
+{{ if ne .chezmoi.os "darwin" -}}
+.config/aerospace/**
+{{- end }}
+{{ if ne .chezmoi.os "linux" -}}
 .config/hypr/**
 {{- end }}
 {{ if not (default false .configure_zsh) -}}
