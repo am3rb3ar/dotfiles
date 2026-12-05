@@ -1,4 +1,5 @@
 README.md
+scripts/**
 {{ if not (default false .work) -}}
 .config/fish/conf.d/netskope.fish
 .config/zsh/netskope.zsh

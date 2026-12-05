@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# work-data: view and edit the age-encrypted work values used by this repo's templates.
+#
+#   scripts/work-data keys     list the sections and key names (no values)
+#   scripts/work-data show     print the decrypted TOML (values!)
+#   scripts/work-data edit     decrypt to a private temp file, open $VISUAL/$EDITOR,
+#                              validate, re-encrypt in place
+#   scripts/work-data check    decrypts, validates TOML, and verifies every $w.<key> the
+#                              templates reference exists in the data
+#   scripts/work-data path     print the path of the encrypted file
+#
+# After `edit`, commit the change:
+#   git add .chezmoitemplates/work-data.toml.age && git commit -m "work data: ..."
+#
+# Needs: chezmoi, age (>= 1.3) and ~/.config/chezmoi/key.txt (fetched from 1Password by
+# `chezmoi apply`; see README.md). Set WORK_DATA_FILE to operate on another file (tests).
+set -euo pipefail
+
+SRC="$(chezmoi source-path)"
+FILE="${WORK_DATA_FILE:-$SRC/.chezmoitemplates/work-data.toml.age}"
+
+usage() { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; }
+have_toml() { command -v python3 >/dev/null 2>&1 && python3 -c 'import tomllib' 2>/dev/null; }
+decrypt() {
+  chezmoi decrypt "$FILE" || {
+    echo "work-data: could not decrypt. Is ~/.config/chezmoi/key.txt present and is this a work" >&2
+    echo "           machine (chezmoi init -> work = yes)? Run 'chezmoi apply' to fetch the key." >&2
+    return 1
+  }
+}
+
+case "${1:-}" in
+  keys)
+    decrypt | sed -nE 's/^(\[[^]]+\])[[:space:]]*$/\1/p; s/^([A-Za-z0-9_"-]+)[[:space:]]*=.*/  \1/p'
+    ;;
+  show)
+    decrypt
+    ;;
+  path)
+    echo "$FILE"
+    ;;
+  edit)
+    tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+    chmod 700 "$tmp"; umask 077
+    decrypt > "$tmp/work-data.toml"
+    cp "$tmp/work-data.toml" "$tmp/original.toml"
+    ${VISUAL:-${EDITOR:-vi}} "$tmp/work-data.toml"
+    if cmp -s "$tmp/work-data.toml" "$tmp/original.toml"; then echo "work-data: no changes"; exit 0; fi
+    if have_toml; then
+      python3 -c '
+import sys, tomllib
+try: tomllib.load(open(sys.argv[1], "rb"))
+except Exception as e: sys.exit("work-data: invalid TOML: %s" % e)' "$tmp/work-data.toml" \
+        || { echo "work-data: encrypted file NOT updated (re-run edit to fix)" >&2; exit 1; }
+    fi
+    chezmoi encrypt "$tmp/work-data.toml" --output "$tmp/new.age"
+    cp "$tmp/new.age" "$FILE"
+    echo "work-data: updated $FILE"
+    echo "           commit it: git add .chezmoitemplates/work-data.toml.age && git commit"
+    ;;
+  check)
+    tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT; umask 077
+    decrypt > "$tmp/data.toml"; echo "ok: decrypts"
+    have_toml || { echo "skip: python3 >= 3.11 not found, cannot validate TOML or template keys"; exit 0; }
+    python3 - "$tmp/data.toml" "$SRC" <<'PY'
+import re, sys, tomllib, pathlib
+data = tomllib.load(open(sys.argv[1], "rb")); print("ok: valid TOML")
+bad = []
+for p in pathlib.Path(sys.argv[2]).rglob("*"):
+    if not p.is_file() or ".git" in p.parts or p.suffix in (".age", ".md"): continue
+    try: text = p.read_text()
+    except Exception: continue
+    for m in re.finditer(r"\$w((?:\.[A-Za-z_][A-Za-z0-9_]*)+)", text):
+        cur = data
+        for part in m.group(1).strip(".").split("."):
+            if isinstance(cur, dict) and part in cur: cur = cur[part]
+            else: bad.append(f"{p.relative_to(sys.argv[2])}: $w{m.group(1)}"); break
+if bad:
+    print("MISSING keys referenced by templates:"); [print("  " + b) for b in sorted(set(bad))]; sys.exit(1)
+print("ok: every $w.<key> used in templates exists")
+PY
+    ;;
+  -h|--help|help|"")
+    usage
+    ;;
+  *)
+    echo "work-data: unknown command '$1'" >&2; usage >&2; exit 2
+    ;;
+esac
