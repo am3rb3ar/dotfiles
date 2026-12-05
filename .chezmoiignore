@@ -4,6 +4,8 @@ README.md
 .config/fish/conf.d/netskope.fish
 .config/zsh/netskope.zsh
 .config/aerospace
+.config/gh/hosts.yml
+.config/pypoetry/auth.toml
 {{- end }}
 {{ if not (default true .work) -}}
 .config/hypr/**
