@@ -2,8 +2,13 @@
 
 [user]
 	name = Daniel Blum
+{{- if (default false .work) }}
 	email = daniel.blum@analog.com
 	signingkey = E90F819BB088568D
+{{- else }}
+[include]
+	path = {{ .chezmoi.homeDir }}/.config/git/config-personal
+{{- end }}
 
 [branch]
   sort = -committerdate
@@ -21,10 +26,12 @@
   ui = auto
 [commit]
   verbose = true
+{{- if (default false .work) }}
 	gpgsign = true
+{{- end }}
 [core]
   editor = nvim
-	excludesfile = /Users/Daniel.Blum/.config/git/ignore
+	excludesfile = {{ .chezmoi.homeDir }}/.config/git/ignore
   pager = delta
   # file optimization stuff for BIG repos
   fsmonitor = true
@@ -78,9 +85,9 @@
   sort = -version:refname
 	pgpSign = true
 
-[includeIf "gitdir:/Users/daniel.blum/Code/personal/"]
+[includeIf "gitdir:{{ .chezmoi.homeDir }}/Code/personal/"]
 	path = ~/.config/git/config-personal
-[includeIf "gitdir:/Users/daniel.blum/.local/share/chezmoi/"]
+[includeIf "gitdir:{{ .chezmoi.homeDir }}/.local/share/chezmoi/"]
 	path = ~/.config/git/config-personal
 
 [alias]
