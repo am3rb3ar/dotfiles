@@ -12,3 +12,28 @@ README.md
 .config/zsh/**
 {{- end }}
 
+
+# Claude Code runtime state (only hand-authored config is managed under dot_claude)
+.claude/settings.local.json
+.claude/.credentials.json
+.claude/projects/**
+.claude/plugins/**
+.claude/file-history/**
+.claude/shell-snapshots/**
+.claude/session-env/**
+.claude/todos/**
+.claude/plans/**
+.claude/sessions/**
+.claude/paste-cache/**
+.claude/debug/**
+.claude/ide/**
+.claude/cache/**
+.claude/backups/**
+.claude/telemetry/**
+.claude/local/**
+.claude/jobs/**
+.claude/daemon*
+.claude/policy-limits*
+.claude/remote-settings*
+.claude/history.jsonl
+.claude/stats-cache.json
