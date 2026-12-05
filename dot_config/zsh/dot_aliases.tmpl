@@ -1,3 +1,4 @@
+{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
 #!/usr/bin/env bash
 
 set +e
@@ -108,7 +109,7 @@ alias mdlint='markdownlint --config $XDG_CONFIG_HOME/markdownlint-cli/config.tom
 
 {{ if (default false .work) -}}
 # easy nav
-alias obsidian-vault="cd 'REDACTED/vault/path'"
+alias obsidian-vault="cd '{{ $w.paths.adi_vault }}'"
 {{- end }}
 
 {{ if (default false .work) -}}
@@ -116,21 +117,14 @@ alias obsidian-vault="cd 'REDACTED/vault/path'"
 
 # AWS Profiles
 alias aws-clear='unset AWS_PROFILE'
-alias aws-redacted-profile-1='aws-login redacted-profile-1 && export AWS_PROFILE=redacted-profile-1'
-alias aws-redacted-profile-2='aws-login redacted-profile-2 && export AWS_PROFILE=redacted-profile-2'
-alias aws-redacted-profile-3='aws-login redacted-profile-3 && export AWS_PROFILE=redacted-profile-3'
-alias aws-agswmd-read-only='aws-login redacted-profile-4 && export AWS_PROFILE=redacted-profile-4'
-alias aws-developer-admin='aws-login redacted-profile-5 && export AWS_PROFILE=redacted-profile-5'
-alias aws-redacted-profile-6='export AWS_PROFILE=redacted-profile-6'
+{{- range $name, $p := $w.aws.profiles }}
+alias aws-{{ $name }}='{{ if $p.login }}aws-login {{ $p.profile }} && {{ end }}export AWS_PROFILE={{ $p.profile }}'
+{{- end }}
 
 # SOPS keys
-alias sops-kms-gitlab='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-1'\'''
-alias sops-kms-admin-state='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-2'\'''
-alias sops-kms-cicd-admin='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-3'\'''
-alias sops-kms-redacted-profile-6='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-4'\'''
-alias sops-kms-agsw-md='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-5'\'''
-alias sops-kms-terraform-iam-control='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-6'\'''
-alias sops-kms-acdc-dev='export SOPS_KMS_ARN='\''arn:aws:kms:us-east-1:000000000000:key/redacted-key-7'\'''
+{{- range $name, $arn := $w.aws.kms }}
+alias sops-kms-{{ $name }}='export SOPS_KMS_ARN='\''{{ $arn }}'\'''
+{{- end }}
 {{- end }}
 
 
