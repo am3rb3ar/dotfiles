@@ -1,7 +1,7 @@
-{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
-{{ range $i, $r := $w.poetry.registries -}}
+{{- $work := dict -}}{{- if eq .context "work" -}}{{- $work = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
+{{ range $i, $r := $work.poetry.registries -}}
 {{ if $i }}
 {{ end -}}
 [http-basic.{{ $r }}]
-username = "{{ $w.poetry.username }}"
+username = "{{ $work.poetry.username }}"
 {{ end -}}

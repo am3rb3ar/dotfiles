@@ -1,21 +1,23 @@
-{{- /* Work machines only: make sure the age key and tools needed to decrypt .chezmoitemplates/work-data.toml.age exist. */ -}}
-{{- if (default false .work) -}}
+{{- /* Contexts with an op_item only: make sure the age key and tools needed to decrypt .chezmoitemplates/<context>-data.toml.age exist. */ -}}
+{{- $c := index .contexts .context -}}
+{{- if hasKey $c "op_item" -}}
 #!/usr/bin/env bash
-# Runs before every `chezmoi apply` on work machines; a no-op once the key exists.
-# Key lives in 1Password: vault "Employee", document "chezmoi age key".
-# See README.md ("New work machine").
+# Runs before every `chezmoi apply` in context "{{ .context }}"; a no-op once the key exists.
+# The key is a 1Password document; the vault and item come from .chezmoidata/contexts.toml.
+# See README.md.
 set -euo pipefail
 
-KEY="${HOME}/.config/chezmoi/key.txt"
-OP_VAULT="Employee"
-OP_ITEM="chezmoi age key"
+KEY={{ or (index . "key_file") (printf "%s/.config/chezmoi/key.txt" .chezmoi.homeDir) | quote }}
+OP_VAULT={{ $c.op_vault | quote }}
+OP_ITEM={{ $c.op_item | quote }}
+OP_ACCOUNT_ARGS=({{ if hasKey $c "op_account" }}--account {{ $c.op_account | quote }}{{ end }})
 
 # The key is post-quantum (ML-KEM), so we need age >= 1.3 (age-keygen has the -pq flag).
 age_ok() { command -v age >/dev/null 2>&1 && age-keygen --help 2>&1 | grep -q -- '-pq'; }
 
 if ! age_ok; then
   if command -v brew >/dev/null 2>&1; then
-    echo "chezmoi: installing age (>= 1.3 needed for the work-data key)" >&2
+    echo "chezmoi: installing age (>= 1.3 needed for the context key)" >&2
     brew install age || brew upgrade age
   else
     echo "chezmoi: install age >= 1.3 (e.g. 'brew install age') and re-run" >&2
@@ -38,7 +40,7 @@ fi
 echo "chezmoi: fetching age key from 1Password (${OP_VAULT}/${OP_ITEM})" >&2
 mkdir -p "$(dirname "${KEY}")"
 umask 077
-if ! op document get "${OP_ITEM}" --vault "${OP_VAULT}" --out-file "${KEY}" --force; then
+if ! op document get "${OP_ITEM}" --vault "${OP_VAULT}" ${OP_ACCOUNT_ARGS[@]+"${OP_ACCOUNT_ARGS[@]}"} --out-file "${KEY}" --force; then
   rm -f "${KEY}"
   echo "chezmoi: could not read '${OP_ITEM}' from 1Password. Unlock the 1Password app," >&2
   echo "         enable Settings > Developer > 'Integrate with 1Password CLI', check 'op vault list', re-run." >&2

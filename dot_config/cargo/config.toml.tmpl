@@ -1,11 +1,11 @@
-{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
+{{- $work := dict -}}{{- if eq .context "work" -}}{{- $work = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
 [registry]
 global-credential-providers = ["cargo:token", "cargo:libsecret", "cargo:macos-keychain", "cargo:wincred"]
 
-{{ if (default false .work) -}}
+{{ if eq .context "work" -}}
 [registries]
-{{- range $name, $repo := $w.cloudsmith.registries }}
-{{ $name }} = { index = "sparse+https://cargo.cloudsmith.io/{{ $w.cloudsmith.org }}/{{ $repo }}/" }
+{{- range $name, $repo := $work.cloudsmith.registries }}
+{{ $name }} = { index = "sparse+https://cargo.cloudsmith.io/{{ $work.cloudsmith.org }}/{{ $repo }}/" }
 {{- end }}
 {{- end }}
 

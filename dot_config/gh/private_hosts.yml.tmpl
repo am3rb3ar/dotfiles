@@ -1,6 +1,6 @@
-{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
+{{- $work := dict -}}{{- if eq .context "work" -}}{{- $work = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
 github.com:
     git_protocol: ssh
     users:
-        {{ $w.github.work_user }}:
-    user: {{ $w.github.work_user }}
+        {{ $work.github.work_user }}:
+    user: {{ $work.github.work_user }}

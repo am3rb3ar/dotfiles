@@ -1,4 +1,4 @@
-{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
+{{- $work := dict -}}{{- if eq .context "work" -}}{{- $work = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
 # .zshenv
 #
 # Order of Operations:
@@ -19,7 +19,7 @@ export XDG_STATE_HOME="$HOME/.local/state"
 # ZSH Config location
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
-{{ if (default false .work) -}}
+{{ if eq .context "work" -}}
 # Netskope Config
 [[ -f "$ZDOTDIR/netskope.zsh" ]] && source "$ZDOTDIR/netskope.zsh"
 {{- end }}
@@ -92,9 +92,9 @@ export BAT_PAGER="less -RFX"
 # fzf
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 
-{{ if (default false .work) -}}
+{{ if eq .context "work" -}}
 # CloudSmith
-export CLOUDSMITH_USERNAME="{{ $w.cloudsmith.username }}"
+export CLOUDSMITH_USERNAME="{{ $work.cloudsmith.username }}"
 {{- end }}
 
 # add XDG_DATA_HOME/bin to path

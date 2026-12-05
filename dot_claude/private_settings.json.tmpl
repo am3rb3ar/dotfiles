@@ -1,4 +1,4 @@
-{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
+{{- $work := dict -}}{{- if eq .context "work" -}}{{- $work = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
@@ -8,11 +8,11 @@
   "includeCoAuthoredBy": true,
   "permissions": {
     "deny": [
-      {{- if (default false .work) }}
-      {{- range $f := $w.hiring.files }}
-      "Edit(/{{ $.chezmoi.homeDir }}/{{ $w.hiring.dir }}/{{ $f }})",
+      {{- if eq .context "work" }}
+      {{- range $f := $work.hiring.files }}
+      "Edit(/{{ $.chezmoi.homeDir }}/{{ $work.hiring.dir }}/{{ $f }})",
       {{- end }}
-      "Edit(/{{ .chezmoi.homeDir }}/{{ $w.hiring.dir }}/{{ $w.hiring.copied_glob }})"
+      "Edit(/{{ .chezmoi.homeDir }}/{{ $work.hiring.dir }}/{{ $work.hiring.copied_glob }})"
       {{- end }}
     ]
   },
@@ -27,11 +27,11 @@
     },
     "filesystem": {
       "denyWrite": [
-        {{- if (default false .work) }}
-        {{- range $f := $w.hiring.files }}
-        "{{ $.chezmoi.homeDir }}/{{ $w.hiring.dir }}/{{ $f }}",
+        {{- if eq .context "work" }}
+        {{- range $f := $work.hiring.files }}
+        "{{ $.chezmoi.homeDir }}/{{ $work.hiring.dir }}/{{ $f }}",
         {{- end }}
-        "{{ .chezmoi.homeDir }}/{{ $w.hiring.dir }}/{{ $w.hiring.copied_dir }}"
+        "{{ .chezmoi.homeDir }}/{{ $work.hiring.dir }}/{{ $work.hiring.copied_dir }}"
         {{- end }}
       ]
     }
@@ -180,17 +180,17 @@
     ]
   },
   "extraKnownMarketplaces": {
-    {{ if (default false .work) -}}
-    "{{ $w.github.claude_marketplace }}": {
+    {{ if eq .context "work" -}}
+    "{{ $work.github.claude_marketplace }}": {
       "source": {
         "source": "github",
-        "repo": "{{ $w.github.innersource_repo }}"
+        "repo": "{{ $work.github.innersource_repo }}"
       }
     }
     {{- end }}
   },
   "enabledPlugins": {
-    {{ if (default false .work) -}} 
+    {{ if eq .context "work" -}} 
     "slack@claude-plugins-official": true
     {{- end }}
   },

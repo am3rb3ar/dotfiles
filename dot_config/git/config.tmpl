@@ -2,7 +2,7 @@
 
 [user]
 	name = Daniel Blum
-{{- if (default false .work) }}
+{{- if eq .context "work" }}
 	email = daniel.blum@analog.com
 	signingkey = E90F819BB088568D
 {{- else }}
@@ -26,7 +26,7 @@
   ui = auto
 [commit]
   verbose = true
-{{- if (default false .work) }}
+{{- if eq .context "work" }}
 	gpgsign = true
 {{- end }}
 [core]

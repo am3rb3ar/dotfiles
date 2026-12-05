@@ -1,4 +1,4 @@
-{{- $w := dict -}}{{- if (default false .work) -}}{{- $w = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
+{{- $work := dict -}}{{- if eq .context "work" -}}{{- $work = include ".chezmoitemplates/work-data.toml.age" | decrypt | fromToml -}}{{- end -}}
 #!/usr/bin/env bash
 
 set +e
@@ -98,7 +98,7 @@ alias dockerC='docker compose'
 alias dockerRegistryStart='docker run -d -p 5000:5000 --restart=always --name registry registry:2'
 alias dockerRegistryStop='docker stop registry && docker rm -v registry'
 
-{{ if (default false .work) -}}
+{{ if eq .context "work" -}}
 # AGSW
 alias points='POINTS_ACCESS_TOKEN="$(tokens points)" points'
 alias tom-keygen='ssh-keygen -t ed25519 -b 4096 -o -a 100'
@@ -107,22 +107,22 @@ alias tom-keygen='ssh-keygen -t ed25519 -b 4096 -o -a 100'
 # markdownlint-cli - installed through npm via fast node manager
 alias mdlint='markdownlint --config $XDG_CONFIG_HOME/markdownlint-cli/config.toml'
 
-{{ if (default false .work) -}}
+{{ if eq .context "work" -}}
 # easy nav
-alias obsidian-vault="cd '{{ $w.paths.adi_vault }}'"
+alias obsidian-vault="cd '{{ $work.paths.adi_vault }}'"
 {{- end }}
 
-{{ if (default false .work) -}}
+{{ if eq .context "work" -}}
 ##################################### AWS ######################################
 
 # AWS Profiles
 alias aws-clear='unset AWS_PROFILE'
-{{- range $name, $p := $w.aws.profiles }}
+{{- range $name, $p := $work.aws.profiles }}
 alias aws-{{ $name }}='{{ if $p.login }}aws-login {{ $p.profile }} && {{ end }}export AWS_PROFILE={{ $p.profile }}'
 {{- end }}
 
 # SOPS keys
-{{- range $name, $arn := $w.aws.kms }}
+{{- range $name, $arn := $work.aws.kms }}
 alias sops-kms-{{ $name }}='export SOPS_KMS_ARN='\''{{ $arn }}'\'''
 {{- end }}
 {{- end }}

@@ -1,6 +1,6 @@
 README.md
 scripts/**
-{{ if not (default false .work) -}}
+{{ if ne .context "work" -}}
 .config/fish/conf.d/netskope.fish
 .config/zsh/netskope.zsh
 .config/gh/hosts.yml
