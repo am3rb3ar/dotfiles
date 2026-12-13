@@ -18,7 +18,7 @@
   },
   "sandbox": {
     "enabled": true,
-    "excludedCommands": ["docker", "just"],
+    "excludedCommands": ["docker", "just"{{ if eq .context "work" }}, "gh"{{ end }}],
     "network": {
       "allowUnixSockets": [
         "/var/run/docker.sock",
@@ -34,6 +34,11 @@
         "{{ .chezmoi.homeDir }}/{{ $work.hiring.dir }}/{{ $work.hiring.copied_dir }}"
         {{- end }}
       ]
+      {{- if eq .context "work" }},
+      "allowRead": [
+        "{{ .chezmoi.homeDir }}/.config/gh/hosts.yml"
+      ]
+      {{- end }}
     }
   },
   "hooks": {
@@ -191,7 +196,8 @@
   },
   "enabledPlugins": {
     {{ if eq .context "work" -}} 
-    "slack@claude-plugins-official": true
+    "slack@claude-plugins-official": true,
+    "aws-core@claude-plugins-official": true
     {{- end }}
   },
   "tui": "fullscreen",
