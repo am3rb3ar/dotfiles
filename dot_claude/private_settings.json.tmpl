@@ -16,31 +16,6 @@
       {{- end }}
     ]
   },
-  "sandbox": {
-    "enabled": true,
-    "excludedCommands": ["docker", "just"{{ if eq .context "work" }}, "gh"{{ end }}],
-    "network": {
-      "allowUnixSockets": [
-        "/var/run/docker.sock",
-        "{{ .chezmoi.homeDir }}/.docker/run/docker.sock"
-      ]
-    },
-    "filesystem": {
-      "denyWrite": [
-        {{- if eq .context "work" }}
-        {{- range $f := $work.hiring.files }}
-        "{{ $.chezmoi.homeDir }}/{{ $work.hiring.dir }}/{{ $f }}",
-        {{- end }}
-        "{{ .chezmoi.homeDir }}/{{ $work.hiring.dir }}/{{ $work.hiring.copied_dir }}"
-        {{- end }}
-      ]
-      {{- if eq .context "work" }},
-      "allowRead": [
-        "{{ .chezmoi.homeDir }}/.config/gh/hosts.yml"
-      ]
-      {{- end }}
-    }
-  },
   "hooks": {
     "Notification": [
       {
@@ -184,6 +159,12 @@
       }
     ]
   },
+  "enabledPlugins": {
+    {{ if eq .context "work" -}}
+    "slack@claude-plugins-official": true,
+    "aws-core@claude-plugins-official": true
+    {{- end }}
+  },
   "extraKnownMarketplaces": {
     {{ if eq .context "work" -}}
     "{{ $work.github.claude_marketplace }}": {
@@ -194,11 +175,36 @@
     }
     {{- end }}
   },
-  "enabledPlugins": {
-    {{ if eq .context "work" -}} 
-    "slack@claude-plugins-official": true,
-    "aws-core@claude-plugins-official": true
-    {{- end }}
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowUnixSockets": [
+        "/var/run/docker.sock",
+        "{{ .chezmoi.homeDir }}/.docker/run/docker.sock"
+      ]
+    },
+    "filesystem": {
+      "denyWrite": [
+        {{- if eq .context "work" }}
+        {{- range $f := $work.hiring.files }}
+        "{{ $.chezmoi.homeDir }}/{{ $work.hiring.dir }}/{{ $f }}",
+        {{- end }}
+        "{{ .chezmoi.homeDir }}/{{ $work.hiring.dir }}/{{ $work.hiring.copied_dir }}"
+        {{- end }}
+      ]
+      {{- if eq .context "work" }},
+      "allowRead": [
+        "{{ .chezmoi.homeDir }}/.config/gh/hosts.yml"
+      ]
+      {{- end }}
+    },
+    "excludedCommands": [
+      "docker",
+      "just"
+      {{- if eq .context "work" }},
+      "gh"
+      {{- end }}
+    ]
   },
   "tui": "fullscreen",
   "theme": "dark"
