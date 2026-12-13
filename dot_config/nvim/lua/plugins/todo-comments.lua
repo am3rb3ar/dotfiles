@@ -1,5 +1,12 @@
 return {
   "folke/todo-comments.nvim",
   dependencies = { "nvim-lua/plenary.nvim" },
-  opts = {},
+  opts = {
+    highlight = {
+      pattern = [[.*<(KEYWORDS)\s*:?]], -- colon optional
+    },
+    search = { 
+      pattern = [[\b(KEYWORDS)\b]], -- match barae keyword to
+    },
+  },
 }
